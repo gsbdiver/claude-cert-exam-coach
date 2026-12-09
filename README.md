@@ -24,7 +24,7 @@ Use Opus 5.5 (or the strongest model your plan offers) at High effort: click the
 
 ## About
 
-Made by Jason Holloway, CFO at Burkland Associates and Claude Certified Architect - Professional. For help bringing Claude into your company's finance and operations work, reach him on [LinkedIn](https://www.linkedin.com/in/jason-s-holloway/). Corrections and ideas are welcome there too.
+Made by Jason Holloway, CFO at Burkland Associates and [Claude Certified Architect - Professional](https://www.credly.com/badges/f3802401-68a9-4f5a-850b-b4cbb4ba4102/public_url). For help bringing Claude into your company's finance and operations work, reach him on [LinkedIn](https://www.linkedin.com/in/jason-s-holloway/). Corrections and ideas are welcome there too.
 
 Free to use and share. If you pass it on, please keep the credit.
 
