@@ -5,7 +5,7 @@
 1. **Guide first, objective by objective.** At the start, the learner marks every domain objective green (could teach it), yellow (recognize it) or red (new). Re-mark weekly. Study time follows red and yellow, weighted by the domain's share of the exam.
 2. **Baseline early.** About 20 questions across all domains in Learn mode, in the first or second session. It shows where to aim and how the learner reads stems.
 3. **Expect misses on vocabulary and exact mechanisms, not only reasoning.** A learner who understands the ideas can still miss an item on a flag name, a file location, a scope, or which of two similar techniques the guide prefers. Drill jargon in both directions (term to meaning, meaning to term) and drill contrasts ("A or B, and why").
-4. **Exam wording is a skill of its own.** Practice in the exam's style: long scenarios, four plausible options, "MOST", "FIRST", "BEST", "(Choose 2)". After each item, name the words that decided it (the decode note).
+4. **Exam wording is a skill of its own.** Practice in the exam's style: long scenarios, four plausible options, "MOST", "FIRST", "BEST", and, on the exams that still use it, "(Choose 2)" (Architect Foundations is single answer only since guide v1.2). After each item, name the words that decided it (the decode note).
 5. **Hands-on beats reading** for anything buildable. A learner who has made a path-scoped rule load, or watched a CI job hang without `-p`, does not forget it.
 6. **Misses come back the same day.** Each miss becomes a weak-spot card, appears in the next warm-up, and is retested within three days.
 7. **Even load, no crunch.** Same rough amount each day. The last two days are light. Nothing new the day before. Sleep counts.
@@ -79,7 +79,7 @@ The learner saves it (for example in a Claude Project used only for this exam, o
 - Plan for about 135 minutes of seat time for a 120-minute exam (check-in included).
 - The exam is closed book: no notes, documentation, AI assistants or translation tools.
 - **Pace:** know the time per item (overview file). Do not get stuck: pick the best answer, flag it, move on, come back.
-- **Read every item twice.** Second pass: who is at fault (the coordinator or the subagent, the prompt or the tool); what is asked (root cause, first step, best design, what to do now); how many to pick.
+- **Read every item twice.** Second pass: who is at fault (the coordinator or the subagent, the prompt or the tool); what is asked (root cause, first step, best design, what to do now); how many to pick (always one on Architect Foundations; on the other exams the item says).
 - Eliminate options that are true statements but do not answer the question.
 - On exams with unscored items (70-item exams have 10, not identified), answer everything; they cannot be told apart.
 - If an item looks wrong, unclear or has two defensible answers, report it to Pearson. It does not affect the result.

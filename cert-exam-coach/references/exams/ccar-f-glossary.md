@@ -59,6 +59,14 @@ For drills (term to meaning and meaning to term) and flashcards. Definitions fol
 - **--max-turns**: Caps the number of agentic turns in print (headless) mode, so an automated run cannot go on forever.
 - **Interview pattern**: Have Claude ask YOU questions before it builds, to surface considerations in an unfamiliar domain.
 - **Test-driven iteration**: Write the tests first, then feed the failures back to guide each improvement.
+- **Permission rules**: Allow, ask and deny rules in a settings file. Claude Code enforces them, not the model. Checked deny first, then ask, then allow, so a deny always wins. *Today:* Written as Tool or Tool(specifier) in the permissions block of a settings file, for example Read(./.env) or Bash(git push *).
+- **.claude/settings.json**: The project's shared settings file, committed to git. It holds the team's permission rules and hooks, so every clone gets them.
+- **Hook (Claude Code)**: A shell command Claude Code runs at a fixed point, such as before or after a tool call. It runs every time, whatever the model decides. Registered in a settings file. *Today:* In Claude Code the event before a tool call is PreToolUse (it can block the call) and the one after is PostToolUse. The guide names only PostToolUse.
+- **Enforced configuration**: The guide's phrase for settings permission rules and hooks: Claude Code applies them itself. CLAUDE.md, by contrast, is guidance the model reads and usually follows.
+- **--max-budget-usd**: Print-mode flag that stops a headless run once its estimated spend reaches a dollar amount. Its partner flag caps the number of turns.
+- **--system-prompt**: Flag that replaces Claude Code's entire default system prompt with your text. The built-in tool guidance goes with it, so you own everything the run still needs.
+- **--append-system-prompt**: Flag that adds your text to the end of Claude Code's default system prompt. Claude Code keeps its normal behavior and also follows your extra instructions.
+- **REVIEW.md**: A file at the repository root with instructions used only for code review: what to flag, at what severity and what to skip. CLAUDE.md applies to every task, reviews included.
 - **CLAUDE.local.md**: Personal, per-project instructions next to CLAUDE.md, kept out of git. Not named in the guide.
 
 ## Domain 4: Prompt Engineering & Structured Output (20%)
@@ -84,6 +92,9 @@ For drills (term to meaning and meaning to term) and flashcards. Definitions fol
 - **Field-level confidence**: A confidence score per extracted field, calibrated against a labeled validation set and used to route review.
 - **Claim-source mapping**: Structured pairs of each claim with its source (URL, document name, excerpt, date) that survive synthesis.
 - **Access failure vs valid empty result**: A timeout or permission error needs a retry decision. A successful query with no matches is an answer. Never report one as the other.
+- **Sliding window**: Keeping only the most recent turns or results in each request and dropping the oldest. It bounds context growth; whatever slides out is gone unless it was saved elsewhere.
+- **Tool definitions (context cost)**: Every tool's name, description and input schema is sent with each request and counts against the context window, whether or not the tool is called.
+- **Stateless API**: The Messages API keeps nothing between requests. Each request must carry the full conversation so far, including tool calls and tool results.
 
 ## Contrast cards
 
@@ -200,10 +211,11 @@ Question on the front, points on the back, hook last. Good for spoken drills.
 
 **Which headless flags stop a CI run from running away or doing too much?** (Domain 3)
 - --max-turns caps the agentic turns in print mode
+- --max-budget-usd stops the run once its estimated spend reaches a dollar amount
 - --permission-mode sets how permissions are handled, such as plan
 - --allowedTools lists the tools that may run without a prompt
 - To take tools away, use --tools (built-ins) or --disallowedTools; --allowedTools only pre-approves
-- Hook: Turns, mode, tools.
+- Hook: Turns, dollars, mode, tools.
 
 **Three iterative-refinement techniques from the guide, and how to report several problems.** (Domain 3)
 - Concrete input and output examples (2 or 3) when prose is read inconsistently
@@ -301,3 +313,52 @@ Question on the front, points on the back, hook last. Good for spoken drills.
 - Trim tool output to the fields that matter before it accumulates
 - Key findings first, with section headers
 - Summaries flatten amounts, dates and promises into vague text
+
+**A requirement is a preference, a prohibition, or an action that must always run. Where does each go?** (Domain 3)
+- Preference or convention (style, naming, how tests are written): CLAUDE.md or a .claude/rules/ file. Guidance the model usually follows
+- Prohibition (never read .env, never push, never touch production): a deny permission rule in a settings file. Claude Code enforces it
+- An action that must run every time (format after each edit, scan each file written): a hook
+- For the whole team: put the rules and hooks in .claude/settings.json and commit it
+- Hook: Prefer: CLAUDE.md. Prohibit: deny rule. Always run: hook.
+
+**Why is an instruction in CLAUDE.md not enforcement?** (Domain 3)
+- CLAUDE.md is context. It shapes what Claude tries to do, and it misses some of the time
+- Permission rules are applied by Claude Code itself, outside the model
+- Order of checking: deny, then ask, then allow. A deny from any settings file beats an allow from another
+- Hooks run as shell commands at fixed points, whatever the model decides
+- Hook: Guidance is read. Rules and hooks are enforced.
+
+**--system-prompt or --append-system-prompt?** (Domain 3)
+- --append-system-prompt adds your text after Claude Code's default prompt: still Claude Code, plus your rules
+- --system-prompt replaces the whole default prompt: the built-in tool guidance goes and you own everything
+- A CI review or test job that should still behave like Claude Code: append
+- A different identity, or a pipeline step that is not a coding agent: replace
+- Hook: Append to extend. Replace to start over.
+
+**REVIEW.md or CLAUDE.md?** (Domain 3)
+- REVIEW.md: instructions for code review only. What to flag, at what severity, what to skip
+- CLAUDE.md: project context for every task, reviews included
+- Too many nits, comments on generated files, the wrong things marked important: tune REVIEW.md
+- A rule that coding sessions must follow too: CLAUDE.md
+- Hook: Review-only goes in REVIEW.md.
+
+**How do you make sure a headless run cannot loop or spend without limit?** (Domain 3)
+- --max-turns caps the number of agentic turns. There is no limit by default
+- --max-budget-usd stops the run once its estimated spend reaches a dollar amount
+- Both are print-mode (-p) flags, enforced by Claude Code
+- They limit how long a run goes on. What it may do is a matter of tools and permission rules
+- Hook: Turns and dollars cap how long. Permissions cap what.
+
+**What uses up the context window besides the conversation text?** (Domain 5)
+- Every tool definition (name, description, schema) is sent with each request, called or not
+- Tool results pile up and are usually far bigger than the part that matters
+- The API is stateless: each request carries the full history again
+- Fixes: fewer, role-scoped tools; trimmed tool results; a sliding window or summary for old turns, with exact facts pinned in a case facts block
+- Hook: Tools, results and history ride along on every request.
+
+**A sliding window over the history: what does it buy and what does it cost?** (Domain 5)
+- It keeps the most recent turns or results and drops the oldest, so the request stops growing
+- Cost: whatever slides out is gone. A refund amount promised in turn 3 is lost by turn 30
+- So pin what must survive (IDs, amounts, dates, commitments) in a case facts block outside the window
+- The same idea works for retrieved results: keep the latest relevant ones, and keep notes on the rest
+- Hook: Window the chatter, pin the facts.

@@ -1,11 +1,11 @@
-# CCAR-F question bank (93 items)
+# CCAR-F question bank (109 items)
 
-Original items written from the CCAR-F exam guide (v1.1, content of July 2026). None comes from a live exam. Each item maps to the guide's task statements. Answer keys follow the guide; "Today" notes flag where current products behave differently.
+Original items written from the CCAR-F exam guide (v1.2, December 2026). Every item has four options and one answer, as on the exam since v1.2. None comes from a live exam. Each item maps to the guide's task statements. Answer keys follow the guide; "Today" notes flag where current products behave differently.
 
 How to use:
 - Show one item at a time without the answer. Reveal the key, explanation and decode note only after the learner answers (Learn mode) or at the end (Exam mode).
 - Baseline: the 20 B items in the first or second session.
-- Practice: the 43 P items by objective, as the plan reaches each one.
+- Practice: the 59 P items by objective, as the plan reaches each one. P44 to P57 cover the material guide v1.2 added (tasks 3.1, 3.6 and 5.1); a learner who studied under v1.1 starts there.
 - Timed set A: the 30 A items at full pace (60 minutes) in the final week. Do not show them earlier.
 - Write timed set B (30 new items, same domain mix: D1 8, D2 5, D3 6, D4 6, D5 5) with `../question-writing.md` before it is due.
 
@@ -31,7 +31,7 @@ A support agent built on the Claude Agent SDK handles a customer who asks, in on
 In a multi-agent research system, the coordinator sends the synthesis subagent the instruction 'Synthesize the findings on battery recycling economics.' The synthesis output is generic and cites nothing, although the web-search and document-analysis subagents each returned detailed findings with source URLs to the coordinator earlier in the same run. What is the MOST likely cause?
 
 - A. The coordinator should have resumed the search subagent's session rather than spawning a separate synthesis subagent
-- B. Subagents do not inherit the coordinator's conversation, and the synthesis prompt never included the earlier findings
+- B. Subagents do not inherit the coordinator's conversation, and the synthesis prompt left out the earlier findings
 - C. The synthesis subagent needs its own web-search tools so that it can locate and verify the original sources itself
 - D. The synthesis subagent's system prompt lacks an explicit instruction to be thorough and to cite every source it uses
 
@@ -61,7 +61,7 @@ A retailer's support agent may issue refunds through a process_refund tool. Comp
 A team asks an agent to add meaningful test coverage to a 400-file legacy billing system that nobody on the team fully understands. Their first attempt used a fixed pipeline: list all files, generate tests for each in alphabetical order, then run them. After a day it has produced hundreds of shallow tests for utility files and has not reached the invoice-calculation code, which depends on modules the pipeline has not looked at yet. Which redesign BEST fits the task?
 
 - A. Split the 400 files into four equal groups and run four copies of the same fixed pipeline in parallel to finish faster
-- B. Have the agent map the codebase first, find the high-impact areas, and follow a prioritized plan it revises as it learns
+- B. Have the agent map the codebase, find high-impact areas, and follow a prioritized plan it revises as it learns
 - C. Keep the fixed pipeline but order the files by size, largest first, so that the important files are reached sooner
 - D. Run the pipeline through the Message Batches API so the whole codebase is covered overnight at half the cost
 
@@ -108,7 +108,7 @@ An extraction pipeline calls Claude with three tools defined: extract_invoice, e
 A platform team wants every engineer who clones the repository to get the same GitHub MCP server in Claude Code. Each engineer has a personal access token, and the security team will not allow tokens in version control. One engineer also wants to try an experimental database server that the rest of the team should not see. Which configuration meets all three requirements?
 
 - A. The GitHub server in the root CLAUDE.md, with its token pulled in from a local, untracked file through @import
-- B. GitHub server in the project's .mcp.json using ${GITHUB_TOKEN}; the experimental one in that engineer's ~/.claude.json
+- B. GitHub server in the project's .mcp.json with ${GITHUB_TOKEN}; the experimental one in ~/.claude.json
 - C. Both servers in each engineer's ~/.claude.json, with setup instructions and a token request form in the team wiki
 - D. Both servers in the project's .mcp.json, with the file added to .gitignore so that each person's tokens stay local
 
@@ -124,7 +124,7 @@ A developer-productivity agent has two tools, search_code and search_docs, each 
 
 - A. Add a routing classifier in front of the agent that decides, for each request, which of the two search tools should handle it
 - B. Add ten few-shot examples of correct tool selection to the system prompt, covering both tools and the built-in Grep
-- C. Rewrite both descriptions to say what each searches, the input format, examples, and when to prefer it over the other or Grep
+- C. Rewrite both descriptions: what each searches, input format, examples, and when to use it over the other or Grep
 - D. Combine the two tools into one search tool with a 'target' parameter, so the agent only ever has a single choice to make
 
 **Answer:** C
@@ -133,26 +133,26 @@ A developer-productivity agent has two tools, search_code and search_docs, each 
 
 **Decode:** 'FIRST' asks for the proportionate step. A classifier is over-engineering, consolidation is a bigger change, few-shot examples add overhead around bad descriptions.
 
-### B09 | Domain 2 | Task 2.2 | Choose 2
+### B09 | Domain 2 | Task 2.2
 
-An MCP tool that looks up shipments returns the text 'Operation failed' whether the carrier API timed out, the tracking number was malformed, or the caller lacked permission for that account. The agent retries every failure three times and then tells the customer nothing was found. Which redesign BEST enables correct recovery? (Choose 2)
+An MCP tool that looks up shipments returns the text 'Operation failed' whether the carrier API timed out, the tracking number was malformed, or the caller lacked permission for that account. The agent retries every failure three times and then tells the customer nothing was found. Which redesign BEST enables correct recovery?
 
-- A. Report a successful lookup that finds no shipment as an empty result, distinct from a failed call
-- B. Return the failure with isError set, an errorCategory and an isRetryable flag, plus a readable description
-- C. Return an empty result for every failure so that the customer conversation is never interrupted
-- D. Raise the retry count to five with exponential backoff, applied to every failure whatever its cause
+- A. Raise the retry count to five with exponential backoff, applied to every failure whatever its cause
+- B. Return failures with isError set, an errorCategory, an isRetryable flag and a readable description
+- C. Have the agent ask the customer to re-enter the tracking number whenever a lookup does not succeed
+- D. Return an empty result for every failure so that the customer conversation is never interrupted
 
-**Answer:** A, B
+**Answer:** B
 
-**Why:** Structured error metadata tells the agent what kind of failure it has and whether a retry can help. A valid empty result has to stay distinguishable from an access failure, or the agent reports 'nothing found' for an outage.
+**Why:** Structured error metadata tells the agent what kind of failure it has and whether a retry can help. Blanket retries waste time on validation and permission errors. An empty result for a failure is the worst option: a valid empty result has to stay distinguishable from an access failure, or the agent reports 'nothing found' for an outage.
 
-**Decode:** Two things are broken: the agent cannot tell failure types apart, and it confuses failure with 'no data'. The two right answers fix one each.
+**Decode:** Root cause: the agent cannot tell one kind of failure from another. Structured error fields fix that. Returning empty for a failure is the trap: it turns an outage into 'nothing found'.
 
 ### B10 | Domain 3 | Task 3.6
 
 A team adds a Claude Code review step to its pull-request pipeline. The job should apply the repository's review standards, must not be able to change files or push, and has to hand its findings to a script that posts inline comments on the pull request. Which configuration BEST meets these needs?
 
-- A. Run claude -p with the repository's CLAUDE.md, read and search tools only, and --output-format json with a --json-schema
+- A. Run claude -p with the repository's CLAUDE.md, read and search tools only, and JSON output with a --json-schema
 - B. Run claude interactively inside the job and pipe the review standards and the diff into it through standard input
 - C. Run claude -p with the default tools and ask in the prompt for the findings as a markdown table the script can parse
 - D. Put the standards in the lead engineer's ~/.claude/CLAUDE.md on the build machine and run claude -p with text output
@@ -195,37 +195,37 @@ A monorepo has Terraform files in more than thirty directories owned by differen
 
 **Decode:** 'More than thirty directories' means scattered files: glob-scoped rules. 'Without loading during unrelated work' rules out the root CLAUDE.md.
 
-### B13 | Domain 3 | Task 3.2 | Choose 2
+### B13 | Domain 3 | Task 3.2
 
-A team has a Claude Code skill that audits a module's dependencies. It reads dozens of files and prints long intermediate notes. Developers complain that after running it, the main session has lost track of what they were doing, and last week the skill deleted a lockfile while 'cleaning up'. Which changes to the skill address both problems? (Choose 2)
+A team has a Claude Code skill that audits a module's dependencies. It reads dozens of files and prints long intermediate notes. Developers complain that after running it, the main session has lost track of what they were doing, and last week the skill deleted a lockfile while 'cleaning up'. Which change to the skill addresses both problems?
 
-- A. Add context: fork to the skill's frontmatter so it runs in an isolated subagent
-- B. Add allowed-tools to the frontmatter, limited to the read and search tools the audit needs
-- C. Add an argument-hint so developers pass the module name
-- D. Move the skill's instructions into the project CLAUDE.md so they are always loaded
+- A. Add context: fork, and an allowed-tools list limited to the read and search tools it needs
+- B. Add context: fork, and an argument-hint so that developers always pass the module name to audit
+- C. Add an allowed-tools list limited to read and search tools, and run /compact after each audit
+- D. Add an argument-hint, and move the skill's instructions into the project CLAUDE.md file instead
 
-**Answer:** A, B
+**Answer:** A
 
-**Why:** context: fork keeps the verbose work out of the main conversation. allowed-tools restricts what the skill can do while it runs, so it cannot delete files. argument-hint only prompts for parameters.
+**Why:** context: fork runs the skill in an isolated subagent, which keeps the verbose work out of the main conversation. allowed-tools restricts what the skill can do while it runs, so it cannot delete files. Each of the other options fixes at most one of the two problems: argument-hint only prompts for parameters, and /compact cleans up after the damage is done.
 
-**Decode:** Two complaints, two frontmatter keys. Context pollution is fork; destructive action is allowed-tools.
+**Decode:** Two complaints, two frontmatter keys: lost context is context: fork, the deleted file is allowed-tools. Only one option has both.
 
 **Today:** in Claude Code, allowed-tools pre-approves the listed tools and disallowed-tools removes tools. The guide (and the exam) treats allowed-tools as the restriction.
 
-### B14 | Domain 4 | Task 4.3 | Choose 2
+### B14 | Domain 4 | Task 4.3
 
-A structured-extraction system reads supplier contracts and fills a JSON schema in which renewal_date and governing_law are required strings. Reviewers find that for contracts with no renewal clause the system returns plausible-looking dates, and for governing law it sometimes returns a nearby jurisdiction when the contract names an arbitration body instead. Which schema changes BEST address this? (Choose 2)
+A structured-extraction system reads supplier contracts and fills a JSON schema in which renewal_date and governing_law are required strings. Reviewers find that for contracts with no renewal clause the system returns plausible-looking dates, and for governing law it sometimes returns a nearby jurisdiction when the contract names an arbitration body instead. Which schema change BEST addresses both findings?
 
-- A. Add 'do not guess' to the prompt and keep both fields as required strings so every record stays complete
-- B. Give governing_law an enum that includes 'other' with a detail field, and a value for unclear cases
-- C. Make renewal_date nullable, so the model can return null when the contract has no renewal clause
-- D. Add a regular expression to the schema so that renewal_date must always be a valid calendar date
+- A. Make renewal_date nullable, and add a pattern so that any date returned is a valid calendar date
+- B. Keep both fields as required strings, and add 'do not guess' to the prompt in capital letters
+- C. Make renewal_date nullable, and give governing_law an enum with 'other' plus a detail field
+- D. Add a date pattern for renewal_date, and a longer description of what governing_law should hold
 
-**Answer:** B, C
+**Answer:** C
 
-**Why:** A required field with no honest empty value pushes the model to fabricate. Nullable fields represent absence; enum values such as 'other' with detail and 'unclear' represent what does not fit. A date pattern only makes the invented date well-formed.
+**Why:** A required field with no honest empty value pushes the model to fabricate. A nullable field represents absence; an enum with 'other' plus detail (and a value for unclear cases) represents what does not fit. A date pattern only makes an invented date well-formed, and a prompt sentence does not change what the schema demands.
 
-**Decode:** Ask what the model can honestly say when the data is missing or does not fit. The regex is a syntax fix for a semantic problem.
+**Decode:** Ask what the model can honestly say when the data is missing or does not fit. A pattern only fixes syntax.
 
 ### B15 | Domain 4 | Task 4.5
 
@@ -248,7 +248,7 @@ A CI code-review prompt tells Claude to 'flag anything that might be a problem, 
 
 - A. Add 'only report findings you are highly confident about' to the prompt, and keep the rest of it unchanged
 - B. Run the review three times and keep only the findings that appear in all three runs, to filter out noise
-- C. List the categories to report (such as bugs and security issues) and to skip, with a code example per severity
+- C. List the categories to report (bugs, security issues) and to skip, with a code example per severity
 - D. Have the model attach a confidence score to each finding, and hide every finding that scores below 80
 
 **Answer:** C
@@ -272,20 +272,20 @@ A team has Claude generate a database migration and then, in the same session, a
 
 **Decode:** 'In the same session' is the flaw the stem plants. The guide: independent reviewer beats self-review, however the self-review is worded.
 
-### B18 | Domain 5 | Task 5.5 | Choose 2
+### B18 | Domain 5 | Task 5.5
 
-An extraction system processes insurance claims and reports 97% field accuracy overall. Two reviewers currently check a random 5% of all documents. Management wants to send high-confidence extractions straight through and spend the reviewers' time where it matters. Which steps should come BEFORE reducing review? (Choose 2)
+An extraction system processes insurance claims and reports 97% field accuracy overall. Two reviewers currently check a random 5% of all documents. Management wants to send high-confidence extractions straight through and spend the reviewers' time where it matters. What should come BEFORE reducing review?
 
-- A. Ask the model to rate its overall confidence in each document from 1 to 10 and trust scores of 9 and above
-- B. Measure accuracy by document type and by field, in case the overall figure hides a weak segment
-- C. Have the model output field-level confidence and calibrate the thresholds against a labeled validation set
-- D. Raise the random sample from 5% to 10% of all documents
+- A. Send the reviewers only the documents that the downstream claims system later rejects as invalid
+- B. Raise the random sample from 5% to 10% of documents, and track the overall accuracy figure weekly
+- C. Calibrate field-level confidence on a labeled set, and check accuracy by document type and field
+- D. Have the model rate each document from 1 to 10, and pass through everything it scores 9 or above
 
-**Answer:** B, C
+**Answer:** C
 
-**Why:** Routing needs field-level confidence that has been calibrated on labeled data, and the aggregate accuracy has to be broken down by segment before anything is automated. A bigger random sample is still not routing, and uncalibrated self-ratings are unreliable.
+**Why:** Routing needs field-level confidence that has been calibrated on labeled data, and the aggregate accuracy has to be broken down by document type and field before anything is automated. A bigger random sample is still not routing, uncalibrated self-ratings are unreliable, and waiting for downstream rejections finds errors after they have done harm.
 
-**Decode:** Two ideas: calibrate confidence per field, and never trust an aggregate. A bigger random sample is still not routing.
+**Decode:** Calibrate per field on labeled data and break accuracy down before automating. A bigger random sample is still not routing.
 
 ### B19 | Domain 5 | Task 5.2
 
@@ -306,7 +306,7 @@ A customer writes to a support agent: 'I've explained this twice already. Just g
 
 In a research pipeline, the document-analysis subagent cannot open two of nine PDFs because the storage service returns permission errors. It currently returns a normal-looking result that covers seven documents and says nothing about the other two. The final report states its conclusions as if all nine were reviewed. Which behavior should the subagent have instead?
 
-- A. Return the seven analyses plus structured error context on the two failures: type, what was tried, what is missing
+- A. Return the seven analyses plus structured error context for the two failures: type and what was tried
 - B. Return an empty result for all nine documents, so that the coordinator can tell that something went wrong
 - C. Retry the two PDFs until they open, however long that takes, before returning any results to the coordinator
 - D. Stop and raise an exception, so that the coordinator terminates the whole research run and starts it again
@@ -317,7 +317,7 @@ In a research pipeline, the document-analysis subagent cannot open two of nine P
 
 **Decode:** Two anti-patterns bracket the right answer: hiding the failure and aborting everything. Partial results with error context is the middle.
 
-## Practice items (43, Learn mode, by objective)
+## Practice items (59, Learn mode, by objective; P44 to P57 cover what guide v1.2 added)
 
 ### P01 | Domain 3 | Task 3.6
 
@@ -349,35 +349,35 @@ A pull-request review bot built on headless Claude Code posts its findings as co
 
 **Decode:** Duplicates on re-run: the new run lacks memory of the old one. Pass it in.
 
-### P03 | Domain 3 | Task 3.6 | Choose 2
+### P03 | Domain 3 | Task 3.6
 
-A team uses headless Claude Code to generate tests in CI. The generated tests compile, but many repeat scenarios the existing suite already covers, and they build their own test data instead of using the team's fixtures. Which changes are MOST likely to improve the output? (Choose 2)
+A team uses headless Claude Code to generate tests in CI. The generated tests compile, but many repeat scenarios the existing suite already covers, and they build their own test data instead of using the team's fixtures. Which change is MOST likely to improve the output?
 
-- A. Provide the existing test files as context so covered scenarios are not generated again
-- B. Run the generation through the Message Batches API so more tests can be produced
-- C. Document the testing standards and the available fixtures in the project's CLAUDE.md
-- D. Switch the job to --output-format json so the tests are returned as structured data
+- A. Give it the existing test files, and document the testing standards and fixtures in CLAUDE.md
+- B. Give it the existing test files, and raise --max-turns so that it can keep generating for longer
+- C. Switch the job to --output-format json, and validate the returned tests against a JSON schema
+- D. Run the generation through the Message Batches API, and request twice as many tests per file
 
-**Answer:** A, C
+**Answer:** A
 
-**Why:** Existing tests show what is already covered; CLAUDE.md gives CI-invoked Claude Code the project's testing standards and fixture conventions. Output format and volume do not address duplication or conventions.
+**Why:** Existing tests show what is already covered, and CLAUDE.md gives CI-invoked Claude Code the project's testing standards and fixture conventions. Output format and volume do not address duplication or conventions, and more turns without the fixture conventions produce more of the same.
 
-**Decode:** Two symptoms: duplicates (show it the existing tests) and wrong conventions (CLAUDE.md).
+**Decode:** Two symptoms: duplicates (show it the existing tests) and wrong conventions (CLAUDE.md). One option covers both.
 
-### P04 | Domain 3 | Task 3.6 | Choose 2
+### P04 | Domain 3 | Task 3.6
 
-An automated documentation job runs headless Claude Code against a large repository. Twice this quarter a run kept working for hours on an ever-widening set of files before an engineer cancelled it. The team wants runs that cannot continue indefinitely and cannot modify source files. Which configuration fits? (Choose 2)
+An automated documentation job runs headless Claude Code against a large repository. Twice this quarter a run kept working for hours on an ever-widening set of files before an engineer cancelled it. The team wants runs that cannot continue indefinitely and cannot modify source files. Which configuration fits?
 
-- A. Run the job with --resume so each night continues where the last one stopped
-- B. Add a sentence to the prompt asking Claude to finish quickly and avoid touching source files
-- C. Restrict the allowed tools so the run can read source files but write only documentation
-- D. Set --max-turns so a run stops after a fixed number of agentic turns
+- A. Run the job with --resume each night, and review its changes to source files the next morning
+- B. Add a prompt sentence asking Claude to finish quickly, and to leave every source file untouched
+- C. Set --max-turns and --max-budget-usd, and state in CLAUDE.md that source files are never to be edited
+- D. Set --max-turns and --max-budget-usd, and limit the run's tools to reading source and writing docs
 
-**Answer:** C, D
+**Answer:** D
 
-**Why:** A turn limit bounds the run and a tool restriction bounds what it can do. Both are enforced by the harness. A prompt sentence is a request, not a limit.
+**Why:** Turn and budget limits bound the run, and a tool restriction bounds what it can do. All three are enforced by Claude Code. A CLAUDE.md line or a prompt sentence is guidance: it shapes what Claude tries to do but cannot guarantee that source files stay untouched.
 
-**Decode:** 'Cannot' twice in the stem: both answers must be enforced controls, not instructions.
+**Decode:** 'Cannot' twice in the stem: both halves have to be enforced controls. A CLAUDE.md line is guidance, not enforcement. Guide v1.2 names --max-budget-usd beside --max-turns.
 
 **Today:** --allowedTools pre-approves; --tools or --disallowedTools limits which tools exist in the run.
 
@@ -415,7 +415,7 @@ A developer new to distributed systems asks Claude Code to add a caching layer i
 
 After a first pass, a developer finds four problems in Claude Code's output. Two are unrelated typos in different files. The other two interact: fixing the retry logic changes how the timeout must be handled. How should the developer feed these back?
 
-- A. Send the two interacting problems together in one detailed message; fix the unrelated ones one at a time
+- A. Send the two interacting problems in one detailed message; fix the unrelated ones one by one
 - B. Start a new session for each of the four problems so that the fixes cannot interfere with each other
 - C. Send all four problems in one short list and let Claude decide the order in which to fix them
 - D. Send each of the four problems as its own message, one at a time, in the order they were found
@@ -458,20 +458,20 @@ Two engineers run the same Claude Code prompt in the same repository and get dif
 
 **Today:** /memory lists and opens memory files, and /context all shows which ones actually loaded.
 
-### P10 | Domain 3 | Task 3.1, 3.3 | Choose 2
+### P10 | Domain 3 | Task 3.1, 3.3
 
-A repository's root CLAUDE.md has grown to 900 lines covering testing, API conventions, deployment and security. Each package also needs a different subset of shared standards files. The team wants this easier to maintain. Which changes fit the guide? (Choose 2)
+A repository's root CLAUDE.md has grown to 900 lines covering testing, API conventions, deployment and security. Each package also needs a different subset of shared standards files. The team wants this easier to maintain. Which change fits the guide?
 
-- A. Split the content into topic files under .claude/rules/
-- B. Move the whole file to each engineer's ~/.claude/CLAUDE.md so it loads in every project
-- C. Convert every section into a separate slash command
-- D. Have each package's CLAUDE.md use @import for the standards files that apply to it
+- A. Split it into topic files in .claude/rules/, and @import the standards each package needs
+- B. Move the whole file to each engineer's ~/.claude/CLAUDE.md, and delete the project-level copy
+- C. Convert each section into a slash command, and have engineers run the ones a task calls for
+- D. Split it into topic files under .claude/rules/, and copy the shared standards into every package
 
-**Answer:** A, D
+**Answer:** A
 
-**Why:** .claude/rules/ replaces one monolithic file with topic files, and @import lets each package pull in only its standards. User-level memory is not shared, and commands are invoked, not always loaded.
+**Why:** .claude/rules/ replaces one monolithic file with topic files, and @import lets each package's CLAUDE.md pull in only the standards that apply to it. Copying the standards creates duplicates that drift. User-level memory is not shared, and commands are invoked, not always loaded.
 
-**Decode:** Modularity has two tools in the guide: rules folder and @import.
+**Decode:** Modularity has two tools in the guide: the rules folder and @import. Copies drift.
 
 ### P11 | Domain 3 | Task 3.2
 
@@ -526,7 +526,7 @@ An agent that answers billing questions sometimes needs to look up an invoice an
 
 In a research system the synthesis subagent was given the full tool set 'for flexibility': web search, document loading, fact verification and report formatting. It now runs its own web searches mid-synthesis, duplicating the search subagent's work and producing findings the coordinator never saw. Which redesign is BEST?
 
-- A. Limit synthesis to its role's tools plus a narrow verify_fact tool, and route new research through the coordinator
+- A. Limit synthesis to its role's tools plus a narrow verify_fact tool; new research goes via the coordinator
 - B. Keep the full tool set for flexibility and add a system prompt rule forbidding web searches during synthesis
 - C. Remove the search subagent, since the synthesis subagent can now run whatever searches it needs for itself
 - D. Give every subagent the full tool set, so that none of them has to depend on another to finish its work
@@ -587,7 +587,7 @@ A team wants Claude Code to read and update tickets in a widely used issue track
 An agent has to find every place a deprecated function, calculateLegacyTax, is called in a large codebase where many modules re-export it under other names through wrapper files. Its first attempt read forty files in full and ran out of context before finishing. Which approach BEST fits the guide?
 
 - A. Use Glob to list every source file in the repository, then Read them in batches of ten until all are covered
-- B. Grep for the function and the wrapper modules, list the names each wrapper exports, then search for each name
+- B. Grep for the function and the wrapper modules, list each wrapper's exports, then search for each name
 - C. Use Bash to concatenate the whole repository into one file, then Read that file in a single step
 - D. Use Read on the main entry point and follow every import from there until all of the files are covered
 
@@ -620,7 +620,7 @@ Claude Code tries to use Edit to change a configuration value, and the edit fail
 
 A research system has a tool named analyze_content and another named analyze_document, written by different teams. The agent often sends web results to analyze_document and PDFs to analyze_content. Both descriptions are detailed and accurate. Which change is MOST likely to fix the misrouting?
 
-- A. Rename the tools so each name says what it handles, and state in each description when to use it rather than the other
+- A. Rename the tools so each name says what it handles, and say in each description when to prefer it
 - B. Merge them into a single analyze tool with a content-type parameter that the agent must fill in on every call
 - C. Add the word IMPORTANT and a warning about misuse to both descriptions, since the descriptions are already accurate
 - D. Set tool_choice to any so that one of the two analysis tools is always called for every piece of content
@@ -650,7 +650,7 @@ A refund tool rejects a request because the order is outside the 30-day return w
 
 A developer writes their own agent loop against the Claude API. When the model returns two tool_use blocks in one response, the code runs the first tool, sends its result back alone, and waits for the model to ask for the second again. Over a session the model stops requesting tools together at all. Which correction follows Anthropic's guidance?
 
-- A. Run both tools and return both tool_result blocks in one user message, each matched to its call by tool_use_id
+- A. Run both tools and return both tool_result blocks in one user message, matched by tool_use_id
 - B. Send the two results back in two consecutive user messages, in the same order in which the calls appeared
 - C. Reject responses with more than one tool_use block and ask the model to call one tool at a time instead
 - D. Set tool_choice to any so that the model is required to call tools on every turn of the conversation
@@ -668,7 +668,7 @@ An agent loop written by a contractor ends when the assistant's text contains 'I
 - A. Add more closing phrases to the list of end signals and raise the iteration cap from eight to twenty
 - B. End the loop as soon as the assistant returns any text content, since text means it has finished
 - C. Ask a second model to judge after every turn whether the task is complete, and stop when it says so
-- D. Continue while stop_reason is tool_use, appending each tool result, and end when stop_reason is end_turn
+- D. Loop while stop_reason is tool_use, appending each tool result, and stop when it is end_turn
 
 **Answer:** D
 
@@ -790,7 +790,7 @@ An extraction prompt has four paragraphs of careful instructions for pulling dos
 - A. Lower the temperature to zero so that the same note always produces exactly the same extracted output
 - B. Add a fifth paragraph of instructions that covers informal dosage phrasing such as 'two tabs twice daily'
 - C. Ask the model to explain its reasoning about each dosage phrase before it writes the extracted values
-- D. Add two to four targeted examples of the ambiguous phrasings, including one where the field is correctly left empty
+- D. Add two to four targeted examples of the ambiguous phrasings, one with the field rightly left empty
 
 **Answer:** D
 
@@ -817,7 +817,7 @@ An invoice-extraction tool uses a strict JSON schema, and every response parses.
 
 A pipeline validates each extraction and, on failure, re-sends the document with the validation error. This fixed most date-format failures. For one field, the supplier's tax ID, retries almost never succeed, and review shows the ID is simply absent from many of the documents. What should the team conclude?
 
-- A. Retries cannot recover information the source lacks; make the field nullable and stop retrying that failure
+- A. Retries cannot recover what the source lacks; make the field nullable and stop retrying that failure
 - B. The retry prompt is too weak; add stronger wording about how important the supplier's tax ID is to finance
 - C. Three retries are not enough for this field; raise the limit to ten and keep the rest of the loop as it is
 - D. The validation rule for the tax ID should be removed so that the pipeline stops failing on these documents
@@ -835,7 +835,7 @@ A nightly batch of 8,000 document summaries returns with 240 failures: some requ
 - A. Switch the whole job to synchronous calls, so that failures appear immediately and can be retried
 - B. Halve the batch size for all future runs, so that each batch is smaller and less likely to fail
 - C. Resubmit the whole batch during a quieter hour, when transient errors are less likely to happen
-- D. Use custom_id to find the failed items, resubmit only those, and split the over-long ones into chunks first
+- D. Use custom_id to find failed items, resubmit only those, and chunk the over-long ones first
 
 **Answer:** D
 
@@ -849,7 +849,7 @@ A team must deliver processed results within 30 hours of receiving each document
 
 - A. Submit each document as its own batch the moment it arrives, so no document ever waits to be submitted
 - B. Submit once a week to get the most out of the discount, and prioritize documents that are close to the limit
-- C. Submit in windows of a few hours, so the wait to submit plus up to 24 hours of processing stays within 30 hours
+- C. Submit every few hours, so the wait to submit plus up to 24 hours of processing stays within 30 hours
 - D. Submit one batch per day at midnight, which keeps the schedule simple and still uses the 24-hour window
 
 **Answer:** C
@@ -873,20 +873,20 @@ A single prompt reviews a 14-file pull request. Feedback on the first files is d
 
 **Decode:** Uneven depth plus contradictions = dilution. Split by file, then integrate.
 
-### P37 | Domain 5 | Task 5.4 | Choose 2
+### P37 | Domain 5 | Task 5.4
 
-Three hours into exploring a large codebase, an agent that had correctly identified the specific classes handling refunds begins answering new questions with general statements about 'how refund systems are typically structured.' The team wants later answers to stay grounded in what was actually found. Which practices help? (Choose 2)
+Three hours into exploring a large codebase, an agent that had correctly identified the specific classes handling refunds begins answering new questions with general statements about 'how refund systems are typically structured.' The team wants later answers to stay grounded in what was actually found. Which practice helps MOST?
 
-- A. Raise max_tokens so that answers can be longer and include more of the specific details that were found
-- B. Delegate verbose exploration to subagents that return summaries, keeping the main context for coordination
-- C. Paste the full contents of the refund classes back into the conversation every few turns as a reminder
-- D. Have the agent record key findings in a scratchpad file and consult it when answering
+- A. Raise max_tokens, so that answers can be longer and include more of the details found
+- B. Keep key findings in a scratchpad file, and re-read every explored file before each answer
+- C. Paste the refund classes' full contents back into the conversation every few turns
+- D. Keep key findings in a scratchpad file, and delegate verbose exploration to subagents
 
-**Answer:** B, D
+**Answer:** D
 
-**Why:** Falling back to 'typical patterns' is the sign of context degradation. Scratchpad files persist findings and subagents keep verbose discovery out of the main context. Re-pasting files makes the context problem worse.
+**Why:** Falling back to 'typical patterns' is the sign of context degradation. Scratchpad files persist findings, and subagents keep verbose discovery out of the main context. Re-reading or re-pasting files makes the context problem worse, and max_tokens only limits output length.
 
-**Decode:** 'Typically structured' is the guide's own symptom of a degraded long session.
+**Decode:** 'Typically structured' is the guide's own symptom of a degraded long session. Fix the context, do not refill it.
 
 ### P38 | Domain 5 | Task 5.4
 
@@ -903,20 +903,20 @@ A multi-agent code-migration run fails after six hours when a server restarts. R
 
 **Decode:** Crash recovery = state on disk plus a manifest.
 
-### P39 | Domain 5 | Task 5.1 | Choose 2
+### P39 | Domain 5 | Task 5.1
 
-A support agent's order-lookup tool returns 43 fields per order. After several lookups in one conversation, the agent starts confusing the refund amount it promised earlier with figures from later orders. Which changes BEST address this? (Choose 2)
+A support agent's order-lookup tool returns 43 fields per order. After several lookups in one conversation, the agent starts confusing the refund amount it promised earlier with figures from later orders. Which change BEST addresses this?
 
-- A. Summarize the whole conversation into two sentences after every turn to keep the context short
-- B. Trim each tool result to the fields that matter before it enters the conversation
-- C. Keep amounts, dates, order numbers and promises in a case facts block outside the summarized history
-- D. Ask the customer to confirm the refund amount again at each step, so the agent always has it fresh
+- A. Summarize the whole conversation into two sentences after every turn, to keep the context short
+- B. Trim tool results to the fields that matter, and keep amounts and promises in a case facts block
+- C. Trim tool results to the fields that matter, and fold the promised amounts into a running summary
+- D. Ask the customer to confirm the refund amount at each step, so the agent always has it fresh
 
-**Answer:** B, C
+**Answer:** B
 
-**Why:** Tool results accumulate and cost context out of proportion to their relevance, and summaries flatten exact figures. Trim results, and keep transactional facts in a persistent block.
+**Why:** Tool results accumulate and cost context out of proportion to their relevance, and summaries flatten exact figures. Trim the results, and keep transactional facts in a persistent block outside the summarized history. A running summary is exactly where a promised amount turns into 'a refund'.
 
-**Decode:** Two causes in the stem: bulky tool output and lost exact numbers. One answer each.
+**Decode:** Two causes in the stem: bulky tool output and lost exact numbers. A summary is where an exact number gets flattened.
 
 ### P40 | Domain 5 | Task 5.2
 
@@ -948,20 +948,20 @@ A support agent searches for a customer by name and gets three accounts with the
 
 **Decode:** Several matches: ask, do not guess, do not escalate.
 
-### P42 | Domain 5 | Task 5.6 | Choose 2
+### P42 | Domain 5 | Task 5.6
 
-A synthesis subagent merges findings from six subagents into a report. Reviewers find that the report's statements can no longer be traced to sources, and that a 2019 market-size figure and a 2024 figure were reported as a contradiction. Which requirements on the upstream subagents fix both problems? (Choose 2)
+A synthesis subagent merges findings from six subagents into a report. Reviewers find that the report's statements can no longer be traced to sources, and that a 2019 market-size figure and a 2024 figure were reported as a contradiction. Which requirement on the upstream subagents fixes both problems?
 
-- A. Return each claim with a structured mapping to its source: URL or document name, plus the excerpt
+- A. Return each claim with a structured source mapping, and include its publication or collection date
 - B. Report only the findings on which all sources agree, so the report contains no contradictions
 - C. Return longer prose summaries, so that more of each source's context reaches the synthesis subagent
-- D. Include the publication or data-collection date with each finding passed to synthesis
+- D. Return each claim with a structured source mapping, and keep only the most recent figure per topic
 
-**Answer:** A, D
+**Answer:** A
 
-**Why:** Claim-source mappings carry attribution through synthesis, and dates stop differences over time being read as contradictions. Longer prose is the opposite of structured, and dropping disagreements hides contested findings.
+**Why:** Claim-source mappings carry attribution through synthesis, and dates stop a difference over time being read as a contradiction. Keeping only the newest figure throws away data the reader may need. Longer prose is the opposite of structured, and dropping disagreements hides contested findings.
 
-**Decode:** Lost attribution: claim-source mapping. False contradiction: dates.
+**Decode:** Lost attribution: claim-source mapping. False contradiction: dates. Only one option has both.
 
 ### P43 | Domain 5 | Task 5.5
 
@@ -977,6 +977,246 @@ A claims-extraction system routes documents to human review by pulling every twe
 **Why:** Routing by calibrated field-level confidence and contradictions sends reviewers where errors are likely, and a stratified sample of high-confidence items still catches new error patterns. A fixed interval is random sampling.
 
 **Decode:** 'Every twentieth document' is random sampling by another name.
+
+### P44 | Domain 3 | Task 3.1, 3.3
+
+A team's project CLAUDE.md says, in capital letters, that Claude Code must never read the .env files in the repository. Session logs show that in roughly one session in forty Claude still opens a .env file while debugging a configuration problem. The security lead wants this to be impossible, for every developer who clones the repository. What should the team do?
+
+- A. Ask each developer to add the same instruction to the ~/.claude/CLAUDE.md file on their own machine
+- B. Move the instruction to the first line of CLAUDE.md, and repeat it in a .claude/rules/ file as well
+- C. Create a skill that explains the secrets policy, and have developers invoke it when a session starts
+- D. Add a deny permission rule for the .env paths to the project's .claude/settings.json, and commit it
+
+**Answer:** D
+
+**Why:** CLAUDE.md is guidance: it shapes what Claude tries to do and misses some of the time. A deny rule in a settings file is enforced by Claude Code itself, and the project settings file is committed, so every clone gets it. Repeating or moving the instruction keeps it guidance.
+
+**Decode:** 'Impossible' and 'never' mean enforcement, not better wording. A prohibition is a deny rule. 'Every developer who clones' means the committed project file.
+
+### P45 | Domain 3 | Task 3.1, 3.3
+
+A team wants every file that Claude Code edits to be run through the project's formatter before anyone sees the change. The project CLAUDE.md already says 'always run the formatter after editing a file', and Claude does so most of the time, but unformatted files still reach pull requests every week. Which change makes the formatting step reliable?
+
+- A. Add a formatting checklist to a .claude/rules/ file that is scoped to the source directories
+- B. Add an allow permission rule for the formatter command, so that Claude never has to ask before running it
+- C. Rewrite the CLAUDE.md line with three examples of correctly formatted files from the repository
+- D. Register a hook in the project's settings file, so that Claude Code runs the formatter after every file edit
+
+**Answer:** D
+
+**Why:** An action that must happen every time belongs in a hook: Claude Code runs it at a fixed point, whatever the model decides. An allow rule only removes the permission prompt; Claude still has to choose to run the command. Examples and rule files improve guidance, and guidance is what is already failing.
+
+**Decode:** 'Always run' plus 'most of the time' is the cue: a must-run action is a hook. Allow rules permit; they do not trigger anything.
+
+### P46 | Domain 3 | Task 3.1, 3.3
+
+A team lead wants Claude Code to write commit messages in the team's style: imperative mood, under 60 characters, ticket number at the end. Nothing breaks if a message is slightly off, and reviewers fix the occasional miss. A developer proposes a hook that rejects any commit whose message fails a pattern check. What is the MOST proportionate way to get the style followed?
+
+- A. Add a deny permission rule for git commit, so that developers write every commit message by hand
+- B. Install the proposed hook, so that a commit with a nonconforming message is blocked every single time
+- C. State the convention in the project CLAUDE.md, with two or three example messages
+- D. Put the convention in each developer's ~/.claude/CLAUDE.md, so that it loads in all of their projects
+
+**Answer:** C
+
+**Why:** This is a preference, and an occasional miss costs nothing, so guidance is the right tool: the project CLAUDE.md is shared with everyone, and examples make the format concrete. A blocking hook or a deny rule is enforcement for a requirement that does not need it. User-level files are not shared.
+
+**Decode:** Ask what a miss costs. 'Nothing breaks' plus 'most proportionate' means a preference: CLAUDE.md.
+
+### P47 | Domain 3 | Task 3.1, 3.3
+
+A repository's committed .claude/settings.json has a deny rule for git push commands. A developer who finds this inconvenient adds an allow rule for the same command to the ~/.claude/settings.json on their own machine and starts a new session. What happens when Claude Code tries to run git push in that repository?
+
+- A. The command is blocked: a deny rule from any settings file wins over an allow rule from another
+- B. The command runs once: the allow rule applies until Claude Code reloads the project file
+- C. The command runs: a developer's own user settings take precedence over the project's file
+- D. Claude Code asks for confirmation: conflicting rules are settled by a permission prompt
+
+**Answer:** A
+
+**Why:** Permission rules from every settings file are combined and checked deny first, then ask, then allow, so a deny from one level cannot be undone by an allow from another. That is what makes a committed deny rule enforcement. (The precedence detail is from Anthropic's permissions documentation. The exam guide says only that permission rules are enforced configuration.)
+
+**Decode:** Deny, then ask, then allow. An allow never carves an exception out of a deny.
+
+### P48 | Domain 3 | Task 3.1, 3.3
+
+A platform team is setting up Claude Code for a payments repository and has three requirements. First, tests should be written in the team's given-when-then style. Second, Claude must never run commands against the production database. Third, a secrets scanner must check every file Claude writes. Which assignment of mechanisms fits these requirements?
+
+- A. All three in the project CLAUDE.md, each marked as a critical instruction that must be followed
+- B. All three in hooks, because a hook is the only mechanism that Claude Code is certain to apply
+- C. The style in CLAUDE.md, the database commands in a deny permission rule, the scanner in a hook
+- D. The style in a hook, the database commands in CLAUDE.md, the scanner in a deny permission rule
+
+**Answer:** C
+
+**Why:** Match the mechanism to the kind of requirement. A preference is guidance (CLAUDE.md). A prohibition is a deny permission rule, enforced by Claude Code. An action that must run every time is a hook. Putting everything in CLAUDE.md enforces nothing, and a hook for a style preference is more machinery than the requirement needs.
+
+**Decode:** This is task 3.1's new skill almost word for word: preference, prohibition, must-run action.
+
+### P49 | Domain 3 | Task 3.6
+
+A nightly pipeline runs headless Claude Code to triage failing tests across a large monorepo. Most nights the run finishes in a few minutes. Twice this month a flaky integration test sent it into a long cycle of rerunning tests and re-reading logs, and one of those runs cost more than the rest of the month combined. The team wants a guarantee that no single run can loop or spend without bound. What should they add?
+
+- A. Move the triage to the Message Batches API, so that every run is billed at the batch discount
+- B. Switch the job to --output-format json, so that the pipeline can read what each run cost afterward
+- C. Add a line to the project CLAUDE.md telling Claude to stop triage after a reasonable number of attempts
+- D. Pass --max-turns and --max-budget-usd on the claude -p command, so that the run stops at either limit
+
+**Answer:** D
+
+**Why:** Turn and budget limits are enforced by Claude Code: the run ends when it reaches either one. A CLAUDE.md line is guidance. JSON output reports the cost after it has been spent. Batch pricing only makes a runaway run cheaper, and a batch request cannot do multi-turn tool calling at all.
+
+**Decode:** 'Guarantee' plus 'loop or spend without bound' is the new 3.6 skill: turn and budget limits. One caps turns, the other dollars.
+
+### P50 | Domain 3 | Task 3.6
+
+A team runs claude -p in CI to review pull requests. They want every review to also apply one extra instruction, 'treat any change under migrations/ as high risk', without changing how Claude Code otherwise behaves. An engineer passes the instruction with --system-prompt. Since then the reviews are shallower: Claude explores the repository less and uses its tools poorly. What is the cause, and the fix?
+
+- A. The instruction conflicts with CLAUDE.md; remove the project CLAUDE.md from the CI checkout
+- B. System prompt flags are ignored in print mode; move the instruction into the user prompt instead
+- C. The instruction is too short to carry weight; expand it into a full page of review guidance
+- D. --system-prompt replaced the whole default prompt; pass the text with --append-system-prompt
+
+**Answer:** D
+
+**Why:** --system-prompt replaces the entire default system prompt, so the run loses Claude Code's built-in tool guidance and coding behavior. --append-system-prompt adds text after the default prompt and keeps the rest. Both flags work in print mode.
+
+**Decode:** Replace versus extend. If Claude should still be Claude Code plus one more rule, append.
+
+### P51 | Domain 3 | Task 3.6
+
+An automated Claude code review runs on every pull request. Developers have started ignoring it: most comments are style nits, and it keeps commenting on generated files under src/gen/ and on lockfiles. The team wants the review to skip those paths and to keep its attention on logic and security problems. Coding sessions in the repository should not be affected. Where does this tuning belong?
+
+- A. In the project CLAUDE.md, under a heading that tells Claude to stop caring about style in this repository
+- B. In a REVIEW.md at the repository root that says what to flag, at what severity, and what to skip
+- C. In the --max-turns value for the review job, lowered until the review has no turns left to spend on nits
+- D. In each developer's ~/.claude/CLAUDE.md, so that each of them can set the review strictness they prefer
+
+**Answer:** B
+
+**Why:** REVIEW.md holds repository instructions used only for code review: what to flag, at what severity and what to skip. CLAUDE.md is project context for every task, so a line there would change coding sessions too. User-level files are not shared and a CI runner does not have them. A turn limit caps how long the review runs, not what it reports.
+
+**Decode:** 'Coding sessions should not be affected' points to the review-only file, new in guide v1.2. Explicit criteria (flag this, skip that) are also the Domain 4 fix for false positives.
+
+### P52 | Domain 3 | Task 3.6
+
+A team has a rule that database queries must always be scoped to the caller's tenant. They want Claude Code to follow it when writing code in interactive sessions, and they want the automated pull-request review to flag violations. A developer suggests putting the rule only in REVIEW.md, because the review is the safety net. Why is that the wrong home for the rule?
+
+- A. REVIEW.md is loaded in every session, so the rule would crowd the context of unrelated work
+- B. REVIEW.md is used only for reviews, so coding sessions would never see the rule; it belongs in CLAUDE.md
+- C. REVIEW.md is read only from a developer's home directory, so the CI runner would never load it
+- D. REVIEW.md can list only paths to skip, so it has no way to express a rule about query scoping
+
+**Answer:** B
+
+**Why:** REVIEW.md is review-only. CLAUDE.md is project context that Claude Code reads for every task, reviews included, so a rule that should shape both the writing and the reviewing belongs in CLAUDE.md. REVIEW.md then only needs review-specific tuning, such as severity and what to skip.
+
+**Decode:** Ask who needs to read it. Every task, reviews included: CLAUDE.md. Reviews alone: REVIEW.md.
+
+### P53 | Domain 3 | Task 3.6
+
+A team is hardening the job that has Claude Code generate missing unit tests on each pull request. Their requirements: the job must not hang waiting for input, must not run or spend without limit, must follow the repository's testing standards, and must hand the pipeline a machine-readable summary. Which invocation meets all four?
+
+- A. claude -p with --system-prompt set to the testing standards, the default limits, and a markdown summary
+- B. An interactive claude session with the standards piped in, --max-turns set, and JSON output with a schema
+- C. claude -p with --max-turns and --max-budget-usd, the project CLAUDE.md, and JSON output with a schema
+- D. claude -p with --resume from the previous night's run, the project CLAUDE.md, and plain text output
+
+**Answer:** C
+
+**Why:** -p makes the run non-interactive; the turn and budget flags bound it (there is no limit by default); the committed CLAUDE.md carries the testing standards into CI; --output-format json with --json-schema gives the pipeline output it can parse. Replacing the system prompt throws away Claude Code's defaults, an interactive session hangs, and plain text is not a contract.
+
+**Decode:** Four requirements, four mechanisms. Check each option against all four: three of them drop at least one.
+
+### P54 | Domain 5 | Task 5.1
+
+A customer support agent has been given 34 tools through several MCP servers so that it can handle any request. Each tool has a long description and a detailed input schema. Conversations now run out of context much earlier than they used to, even in sessions where the agent calls only two or three tools, and tool selection has become less reliable. What is the MOST likely cause, and the fix?
+
+- A. The system prompt has grown too long; move the escalation policy into one of the tool descriptions
+- B. Every tool definition is sent with each request; give the agent only the tools its role needs
+- C. The model's output limit is too low; raise max_tokens so that responses stop being cut off
+- D. Tool results are being cached by the API; clear the cache at the start of every conversation
+
+**Answer:** B
+
+**Why:** Tool definitions (names, descriptions, schemas) ride along with every request and count against the context window whether or not a tool is called. Thirty-four of them cost context on every turn and also degrade tool selection. Scope the tools to the role. max_tokens limits output, not the context that input consumes.
+
+**Decode:** New in guide v1.2: tool definitions consume context. It pairs with the Domain 2 rule that too many tools hurts selection. One fix serves both.
+
+### P55 | Domain 5 | Task 5.1
+
+A developer builds a support agent directly on the Messages API. To save tokens, each request sends only the system prompt and the customer's newest message. In testing, the agent answers the first message well and then behaves as if every later message starts a new conversation: it asks again for the order number and forgets the refund it just offered. What is wrong?
+
+- A. The API keeps no state between requests, so every request must carry the whole conversation history so far
+- B. The context window is full; shorten the system prompt so that there is room for the conversation
+- C. The model needs few-shot examples of multi-turn conversations before it will refer back to earlier turns
+- D. The session was never named; pass a session name on each request so that the API can find the history
+
+**Answer:** A
+
+**Why:** The Messages API is stateless. The model sees only what is in the request, so the history (user turns, assistant turns, tool calls and tool results) has to be sent every time. Managing how that history grows is then the application's job: trimmed tool results, a case facts block, a sliding window.
+
+**Decode:** 'As if every message starts a new conversation' is the cue. Guide v1.2 added the knowledge bullet: pass the complete history in each request.
+
+### P56 | Domain 5 | Task 5.1
+
+To control context growth, a support agent's application keeps only the 12 most recent turns in each request and drops older ones. This works well in short conversations. In long ones the agent sometimes contradicts a commitment made early on: it quotes a different refund amount, or asks for an order number the customer gave at the start. The team wants to keep the context bounded. What should they change?
+
+- A. Remove the window, and send the complete conversation history however long the conversation becomes
+- B. Shrink the window to 6 turns, so that the model pays closer attention to each of the turns that remain
+- C. Keep the window, and have the agent ask the customer to restate the key details every ten turns
+- D. Keep the window, and pin amounts, IDs and commitments in a case facts block sent with every request
+
+**Answer:** D
+
+**Why:** A sliding window bounds context by dropping the oldest turns, and whatever drops is gone. Facts that must survive the whole conversation belong in a persistent case facts block outside the windowed history. Sending everything gives up the bound the team wants, and a smaller window loses facts sooner.
+
+**Decode:** Window the chatter, pin the facts. The same pairing as with summaries: anything lossy needs a facts block beside it.
+
+### P57 | Domain 5 | Task 5.1
+
+A research agent runs dozens of searches in a session and appends every result set to the conversation in full. By the fortieth search the agent is slow and expensive, and it has started to overlook findings from the middle of the session. Only the last few result sets usually matter for the next step. Which change BEST addresses this while keeping what was learned?
+
+- A. Keep every result set in context, and raise max_tokens so that the agent can write longer answers
+- B. Keep every result set in context, and add an instruction to pay attention to the middle of the session
+- C. Drop all search results after each step, and rely on the model to remember which findings mattered
+- D. Keep the recent result sets in context, and record key findings from older ones in a notes file
+
+**Answer:** D
+
+**Why:** Tool results pile up and cost far more context than their relevance justifies, and material in the middle of a long context is the most likely to be missed. A sliding window over retrieved results bounds the cost, and persisting key findings (a scratchpad or structured notes) keeps what the window drops. An instruction does not fix position effects, and dropping everything loses the findings.
+
+**Decode:** Two guide ideas in one stem: results pile up (trim or window them) and lost in the middle (do not bury findings). Keep recent, persist key.
+
+### P58 | Domain 3 | Task 3.1, 3.3
+
+A repository's root CLAUDE.md has grown long. The team moves the API conventions into docs/api-standards.md and wants the root CLAUDE.md to pull that file in, so that the text lives in one place. Which line in the root CLAUDE.md does that?
+
+- A. paths: docs/api-standards.md
+- B. @docs/api-standards.md
+- C. import docs/api-standards.md
+- D. include: docs/api-standards.md
+
+**Answer:** B
+
+**Why:** An import in CLAUDE.md is the at sign followed by the path. There is no keyword. 'paths:' is frontmatter for a file in .claude/rules/ and controls when that rule loads, not what a file pulls in.
+
+**Decode:** The at sign plus the path, nothing else. There is no keyword.
+
+### P59 | Domain 3 | Task 3.1, 3.3
+
+A repository has two files in .claude/rules/. The first, security.md, has no frontmatter. The second, billing.md, begins with frontmatter that lists paths: src/billing/**. A developer starts a session and asks Claude Code to fix a typo in the README. Which of the two rule files apply to that request?
+
+- A. security.md only: a rule without paths always loads, and billing.md waits for a matching file
+- B. Both files: everything in .claude/rules/ loads at the start of every session in the repository
+- C. billing.md only: a rule with paths frontmatter takes priority over the rules that have none
+- D. Neither file: rule files load only after the developer runs the /memory command in the session
+
+**Answer:** A
+
+**Why:** A rule file without paths frontmatter loads in every session, like CLAUDE.md. A rule with paths applies only when Claude works on a file that matches the glob. /memory shows which memory files are in play; it does not load anything.
+
+**Decode:** paths makes a rule conditional. No paths means always.
 
 ## Timed set A (30 items, Exam mode at 2 minutes per item; keep unseen until its day)
 
@@ -1004,7 +1244,7 @@ A report-writing subagent receives from the coordinator a single block of text i
 - A. Pass only the findings, and have the report writer look up the sources again when it needs them
 - B. Shorten the findings so that there is less text in which statistics and sources can be mixed up
 - C. Ask the report writer to double-check every citation against the text before it finishes the report
-- D. Pass the findings as structured data that keeps each piece of content separate from its source metadata
+- D. Pass findings as structured data that keeps content apart from its source metadata
 
 **Answer:** D
 
@@ -1016,7 +1256,7 @@ A report-writing subagent receives from the coordinator a single block of text i
 
 After a first synthesis, a coordinator finds that its report on electric-vehicle charging covers hardware and pricing but says nothing about grid capacity, which the user asked about. Which behavior matches the iterative refinement loop the guide describes?
 
-- A. Find the gap in the synthesis, send a targeted grid-capacity query to the right subagent, and synthesize again
+- A. Find the synthesis gap, send a targeted grid-capacity query to a subagent, then synthesize again
 - B. Ask the synthesis subagent to add a section on grid capacity from its general knowledge of the topic
 - C. Return the report as it is, with a note that grid capacity was out of scope for this research run
 - D. Rerun the entire pipeline from the beginning with the same subtasks, in case the first run missed it
@@ -1155,7 +1395,7 @@ A web-search subagent hits a rate limit on its second query. Under the current d
 
 - A. Have the coordinator disable the search subagent for the rest of the run after the first rate limit
 - B. Report every error to the coordinator at once, so that the coordinator has full visibility into the run
-- C. Retry locally, and report to the coordinator only if it still fails, with what was tried and any partial results
+- C. Retry locally; if it still fails, report to the coordinator what was tried and any partial results
 - D. Return an empty result so the workflow continues and the coordinator never has to restart the task
 
 **Answer:** C
@@ -1168,7 +1408,7 @@ A web-search subagent hits a rate limit on its second query. Under the current d
 
 A support agent has well-written tool descriptions, yet it calls escalate_to_human whenever a customer message contains the word 'urgent', even for simple questions. The system prompt includes the line 'Urgent issues must be escalated.' What should the team examine?
 
-- A. The system prompt wording, which creates a keyword association that overrides the tool descriptions
+- A. The system prompt wording: a keyword association there overrides the tool descriptions
 - B. The escalate_to_human tool's input schema, which may accept urgency as a required parameter
 - C. The model's max_tokens setting, which may be cutting off its reasoning before it chooses a tool
 - D. The number of tools the agent has, which may be too high for reliable selection between them
@@ -1245,7 +1485,7 @@ A stack trace points to a null check missing on one line of one file, and the de
 
 - A. Use the Explore subagent first to map the whole codebase, then decide whether a plan is needed
 - B. Plan mode is required for every change regardless of size, because it is the safer of the two modes
-- C. Direct execution suits a small, well-scoped change like this; plan mode is for complex or architectural work
+- C. Direct execution suits a small, scoped change; plan mode is for complex or architectural work
 - D. Fork the session before making the change, so the original can be restored if the fix goes wrong
 
 **Answer:** C
@@ -1351,7 +1591,7 @@ An engineer wants to run an agentic workflow in a single Message Batches API req
 - A. Batch results cannot be matched to their requests, so the second call could use the wrong result
 - B. Batch requests cannot define tools at all, so the search tool would not be available to the model
 - C. Batch requests cannot include a system prompt, so the workflow's instructions would be lost
-- D. A batch request cannot carry out multi-turn tool calling, so the round trips cannot happen inside it
+- D. A batch request cannot do multi-turn tool calling, so the round trips cannot happen in it
 
 **Answer:** D
 
@@ -1380,7 +1620,7 @@ A long case summary is given to a model for a decision. The key restriction, tha
 
 In a research pipeline, the synthesis agent has a small context budget. Upstream agents currently send it their full reasoning, several pages each. Synthesis quality is dropping as inputs are truncated. What should the upstream agents send instead?
 
-- A. Structured data: the key facts, citations and relevance scores
+- A. Structured key facts, citations and relevance scores
 - B. Their full reasoning, split across several shorter messages
 - C. Nothing; the synthesis agent should query the sources itself
 - D. Only their final conclusions, one line from each agent
@@ -1396,7 +1636,7 @@ In a research pipeline, the synthesis agent has a small context budget. Upstream
 A support system escalates when the model's self-reported confidence is below 0.7 or when a sentiment score shows the customer is upset. Result: calm customers with complex policy exceptions are handled badly by the agent, while annoyed customers with simple questions wait for humans. Which redesign is BEST?
 
 - A. Lower the confidence threshold to 0.5 and raise the sentiment threshold so fewer calm customers wait
-- B. Define explicit escalation criteria, such as policy gaps and requests for a human, with a few examples
+- B. Define explicit escalation criteria (policy gaps, requests for a human) with a few examples
 - C. Escalate every conversation that runs longer than ten turns, since long cases are usually complex
 - D. Add a second model that rates the first model's confidence, and escalate when the two disagree
 
@@ -1412,7 +1652,7 @@ A coordinator receives from its search subagent the status 'search unavailable' 
 
 - A. A success status with an empty result set, so that the workflow is not blocked
 - B. A request that the coordinator terminate the run and report the outage to the user
-- C. The failure type, the query it attempted, any partial results, and possible alternatives
+- C. The failure type, the attempted query, partial results, and alternatives
 - D. An apology, an estimate of when search will be back, and a suggestion to try again later
 
 **Answer:** C
@@ -1425,7 +1665,7 @@ A coordinator receives from its search subagent the status 'search unavailable' 
 
 A research report mixes quarterly revenue figures, a narrative of recent regulatory news and a list of technical risks. All three are currently rendered as long paragraphs, and readers struggle to compare the figures. What does the guide suggest for the report's structure?
 
-- A. Match the form to the content: tables for the figures, prose for the news, lists for the risks
+- A. Match form to content: tables for figures, prose for the news, lists for the risks
 - B. Render everything as bullet lists so that nothing is missed and the report is easy to scan
 - C. Render everything as tables for consistency, with a column for the source of each item
 - D. Remove the figures from the report and link to the original sources for readers who need them

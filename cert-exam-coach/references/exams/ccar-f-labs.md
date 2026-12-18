@@ -2,7 +2,7 @@
 
 Nine labs that turn the guide's four preparation exercises into steps. The learner types every command and line of code; Claude explains first, then checks. Each lab ends with the exam takeaway, because the exam is scored on the guide, and notes where today's product differs (details in `ccar-f-exam-vs-current.md`).
 
-Commands and API names were checked against Anthropic's docs on Dec 9, 2026. Before each lab, check the linked doc page if anything fails, since these change often.
+Commands and API names were checked against Anthropic's docs on Dec 9, 2026; the steps added for guide v1.2 (Lab 1 steps 7 to 9, Lab 5 steps 5 and 6) on Dec 16, 2026. Before each lab, check the linked doc page if anything fails, since these change often.
 
 **Setup once:** Claude Code installed and signed in (`claude --version`), git, and a scratch repository (`mkdir cert-lab && cd cert-lab && git init`). Labs 6 to 9 call the API: they need Python (with `uv` or `pip`), a Claude Console API key in the `ANTHROPIC_API_KEY` environment variable for that shell only (do not put it in a shell profile, or Claude Code will prefer it over a subscription login), and a few cents of usage. Use a small model for tests.
 
@@ -33,8 +33,28 @@ Commands and API names were checked against Anthropic's docs on Dec 9, 2026. Bef
 4. Create `infra/main.tf` and `web/app.js` (one comment line each). Put a personal preference in `~/.claude/CLAUDE.md`.
 5. Start `claude` (approve the import if Claude Code asks). Run `/context all` and read the memory files listed. Ask a question about `web/app.js`. Run `/context all` again. Then ask Claude to read `infra/main.tf` and run `/context all` once more.
 6. **Observe:** the path rule loads only after a matching file is read or edited; the user-level file loads in every project but is never in the repository.
+7. Enforcement, new in guide v1.2. Add `.env` to `.gitignore`, then create `.env` with a fake value (`FAKE_KEY=not-a-real-secret`). Ask Claude what is in `.env`: it reads it. Now create `.claude/settings.json`:
+   ```json
+   {
+     "permissions": {
+       "deny": ["Read(./.env)", "Read(./.env.*)"]
+     }
+   }
+   ```
+   Ask again. Claude Code refuses, whatever CLAUDE.md says.
+8. Add a hook that runs after every edit. In the same file, beside `permissions`:
+   ```json
+   "hooks": {
+     "PostToolUse": [
+       { "matcher": "Edit|Write",
+         "hooks": [ { "type": "command", "command": "jq -r '.tool_input.file_path' >> .claude/edit-log.txt" } ] }
+     ]
+   }
+   ```
+   Ask Claude to edit `web/app.js`, then read `.claude/edit-log.txt`. Run `/hooks` to see the hook. (Needs `jq`; if the log stays empty, check the hooks guide for the current format.)
+9. **Observe:** a line in CLAUDE.md is guidance, a deny rule is a prohibition Claude Code enforces, and a hook is an action that runs every time.
 
-**Exam takeaway:** shared conventions go in the project CLAUDE.md or `.claude/rules/`; conventions for files spread across the codebase go in a rule with a `paths` glob, not a CLAUDE.md in each folder; a teammate missing conventions usually means they sit in someone's user-level file. The guide's diagnostic is `/memory`. **Today:** `/memory` lists and opens memory files, and `/context all` shows what actually loaded. Docs: code.claude.com/docs/en/memory
+**Exam takeaway:** shared conventions go in the project CLAUDE.md or `.claude/rules/`; conventions for files spread across the codebase go in a rule with a `paths` glob, not a CLAUDE.md in each folder; a teammate missing conventions usually means they sit in someone's user-level file. The guide's diagnostic is `/memory`. Since v1.2: a preference goes in CLAUDE.md, a prohibition in a permission rule, an action that must always run in a hook. **Today:** `/memory` lists and opens memory files, and `/context all` shows what actually loaded. Docs: code.claude.com/docs/en/memory, code.claude.com/docs/en/permissions, code.claude.com/docs/en/hooks-guide
 
 ## Lab 2: Commands and skills (3.2)
 
@@ -93,9 +113,11 @@ Commands and API names were checked against Anthropic's docs on Dec 9, 2026. Bef
      --json-schema '{"type":"object","properties":{"findings":{"type":"array","items":{"type":"object","properties":{"file":{"type":"string"},"line":{"type":"integer"},"severity":{"type":"string","enum":["low","medium","high"]}},"required":["file","line","severity"]}}},"required":["findings"]}'
    ```
 4. Bound the run: add `--max-turns 3`. Limit the tools: add `--tools "Read"`. Try `--permission-mode plan`.
-5. Discuss (do not run in CI): `claude "..."` without `-p` starts an interactive session and waits for input, which is why such a job hangs.
+5. New in guide v1.2: add `--max-budget-usd 0.50` beside `--max-turns`, so the run stops at either limit. Then run the review once with `--append-system-prompt "Treat any change under infra/ as high risk."` and once with `--system-prompt` and the same text, and compare: the first keeps Claude Code's default behavior, the second replaces it.
+6. Create `REVIEW.md` at the repository root with three lines: what to flag, what severity to give it, what to skip (for example generated files and lockfiles). It holds review-only instructions; `CLAUDE.md` is read for every task.
+7. Discuss (do not run in CI): `claude "..."` without `-p` starts an interactive session and waits for input, which is why such a job hangs.
 
-**Exam takeaway:** `-p` for non-interactive runs; `--output-format json` with `--json-schema` for findings a script can parse; project CLAUDE.md for review standards and fixtures; review with an independent instance, not the one that wrote the code; on re-review, pass earlier findings and report only new or unresolved ones. **Today:** `--allowedTools` pre-approves tools; `--tools` and `--disallowedTools` take tools away. Docs: code.claude.com/docs/en/cli-reference
+**Exam takeaway:** `-p` for non-interactive runs; `--output-format json` with `--json-schema` for findings a script can parse; project CLAUDE.md for review standards and fixtures; review with an independent instance, not the one that wrote the code; on re-review, pass earlier findings and report only new or unresolved ones; turn and budget limits so a run cannot loop or spend without bound; `--append-system-prompt` extends and `--system-prompt` replaces; `REVIEW.md` tunes what review flags and skips. **Today:** `--allowedTools` pre-approves tools; `--tools` and `--disallowedTools` take tools away. Docs: code.claude.com/docs/en/cli-reference
 
 ## Lab 6: An agent loop on the Messages API (1.1, 2.1, 2.2, 2.3)
 

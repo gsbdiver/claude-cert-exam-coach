@@ -1,8 +1,17 @@
 # Claude Certified Architect - Foundations (CCAR-F)
 
-Guide v1.1, effective November 2026 (same content as v1.0 of July 2026). 60 items, 120 minutes, 2 minutes per item. Covers Claude Code, the Claude Agent SDK, the Claude API and MCP. Target candidate: a solution architect with about six months of hands-on work with the Claude APIs, Agent SDK, Claude Code and MCP.
+Guide v1.2, effective December 2026. 60 scenario-based multiple-choice items, one answer each, 120 minutes, 2 minutes per item. Covers Claude Code, the Claude Agent SDK, the Claude API and MCP. Target candidate: a solution architect with about six months of hands-on work with the Claude APIs, Agent SDK, Claude Code and MCP.
 
 The task statement titles below are the guide's. The notes under each are a study summary of the guide's knowledge and skills bullets, not the guide's text; check the PDF for exact wording. Where today's product differs from the guide, see `ccar-f-exam-vs-current.md`. The exam is scored on the guide.
+
+## What v1.2 changed (for anyone who studied under v1.0 or v1.1)
+
+- **Item format:** single answer only. Earlier versions also had multiple-response items.
+- **Task 3.1:** settings permission rules and hooks are enforced configuration, where CLAUDE.md is guidance. New skill: choose CLAUDE.md, a permission rule or a hook by whether the requirement is a preference, a prohibition, or an action that must always run.
+- **Task 3.6:** `--max-turns` and `--max-budget-usd` cap a non-interactive run; `--system-prompt` replaces the default system prompt and `--append-system-prompt` extends it; `REVIEW.md` holds instructions used only for code review.
+- **Task 5.1:** every API request carries the complete conversation history; sliding windows; tool definitions consume context.
+- **In-scope topics:** a new one, Claude Code enforcement and CI/CD controls; context window optimization now names sliding windows and tool definition size.
+- Unchanged: the item count and time, the pass mark, the domains and weights, the six scenarios, the sample questions' subjects, the preparation exercises and the out-of-scope list.
 
 ## Scenarios
 
@@ -35,12 +44,12 @@ The exam shows 4 scenarios, drawn at random from these 6. Items are written insi
 
 ## Domain 3: Claude Code Configuration & Workflows (20%)
 
-- **3.1 Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization.** User level (`~/.claude/CLAUDE.md`, never shared), project level (root `CLAUDE.md` or `.claude/CLAUDE.md`, committed), directory level. `@import` for modular files; `.claude/rules/` for topic files; `/memory` to check which files apply. A teammate missing conventions usually means they live in someone's user-level file.
+- **3.1 Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization.** User level (`~/.claude/CLAUDE.md`, never shared), project level (root `CLAUDE.md` or `.claude/CLAUDE.md`, committed), directory level. `@import` for modular files; `.claude/rules/` for topic files; `/memory` to check which files apply. A teammate missing conventions usually means they live in someone's user-level file. **New in v1.2:** permission rules and hooks in settings files are enforced configuration; CLAUDE.md is not. Match the mechanism to the requirement: a preference goes in CLAUDE.md, a prohibition in a permission rule, an action that must always run in a hook.
 - **3.2 Create and configure custom slash commands and skills.** `.claude/commands/` (shared) versus `~/.claude/commands/` (personal). Skills in `.claude/skills/` with `SKILL.md` frontmatter: `context: fork` (isolated subagent, keeps verbose output out of the main conversation), `allowed-tools` (the guide: restricts tool access during the skill), `argument-hint` (prompts for parameters). Personal variants in `~/.claude/skills/` under another name. Skills are on demand; CLAUDE.md is always loaded.
 - **3.3 Apply path-specific rules for conditional convention loading.** `.claude/rules/` files with a `paths` glob (for example `terraform/**/*` or `**/*.test.tsx`) load only when matching files are worked on. Better than per-directory CLAUDE.md files for conventions spread across the codebase.
 - **3.4 Determine when to use plan mode vs direct execution.** Plan mode for large, architectural, multi-file work or a choice among approaches; direct execution for small, clear changes. The Explore subagent keeps verbose discovery out of the main context. Often both: plan, then execute.
 - **3.5 Apply iterative refinement techniques for progressive improvement.** Two or three concrete input and output examples when prose is read inconsistently; tests first, then feed back failures; the interview pattern (Claude asks you questions first); interacting problems in one detailed message, independent ones in sequence.
-- **3.6 Integrate Claude Code into CI/CD pipelines.** `-p` (`--print`) so the job never waits for input; `--output-format json` with `--json-schema` for machine-parseable findings; CLAUDE.md for standards, fixtures and review criteria; an independent review instance, not the session that wrote the code; on re-review, pass prior findings and report only new or unresolved issues; give existing tests to avoid duplicates.
+- **3.6 Integrate Claude Code into CI/CD pipelines.** `-p` (`--print`) so the job never waits for input; `--output-format json` with `--json-schema` for machine-parseable findings; CLAUDE.md for standards, fixtures and review criteria; an independent review instance, not the session that wrote the code; on re-review, pass prior findings and report only new or unresolved issues; give existing tests to avoid duplicates. **New in v1.2:** `--max-turns` and `--max-budget-usd` so a pipeline run cannot loop or spend without bound; `--append-system-prompt` to extend the default system prompt, `--system-prompt` to replace it; `REVIEW.md` for review-only instructions that tune what automated review flags and skips.
 
 ## Domain 4: Prompt Engineering & Structured Output (20%)
 
@@ -53,7 +62,7 @@ The exam shows 4 scenarios, drawn at random from these 6. Items are written insi
 
 ## Domain 5: Context Management & Reliability (15%)
 
-- **5.1 Manage conversation context to preserve critical information across long interactions.** Summaries flatten amounts and dates; keep a case facts block outside the summarized history. Trim verbose tool results. Key findings first, with headers (lost in the middle). Upstream agents return structured data, not long reasoning.
+- **5.1 Manage conversation context to preserve critical information across long interactions.** Summaries flatten amounts and dates; keep a case facts block outside the summarized history. Trim verbose tool results. Key findings first, with headers (lost in the middle). Upstream agents return structured data, not long reasoning. **New in v1.2:** each request must carry the complete conversation history; sliding windows over history and retrieved results; tool definitions consume context too.
 - **5.2 Design effective escalation and ambiguity resolution patterns.** Escalate at once on an explicit request for a human; escalate on a policy gap or when no progress is possible. Sentiment and self-reported confidence are poor triggers. Several matching records: ask for another identifier. Explicit criteria with examples.
 - **5.3 Implement error propagation strategies across multi-agent systems.** Return the failure type, the attempted query, partial results and alternatives. Neither silent suppression nor killing the whole workflow.
 - **5.4 Manage context effectively in large codebase exploration.** Drift into "typical patterns" signals degradation. Scratchpad files for key findings; subagents for verbose exploration; phase summaries; `/compact`; exported state plus a manifest for crash recovery.
@@ -62,7 +71,7 @@ The exam shows 4 scenarios, drawn at random from these 6. Items are written insi
 
 ## Topics the guide lists as in scope
 
-MCP server configuration (project versus user scope, environment variable expansion, several servers at once); error handling and propagation; escalation decisions; CLAUDE.md configuration (hierarchy, `@import`, `.claude/rules/` with globs); custom commands and skills (scope, `context: fork`, `allowed-tools`, `argument-hint`); plan mode versus direct execution; iterative refinement; structured output via tool use (schema design, `tool_choice`, nullable fields); few-shot prompting; batch processing; context window optimization; human review workflows; information provenance.
+MCP server configuration (project versus user scope, environment variable expansion, several servers at once); error handling and propagation; escalation decisions; CLAUDE.md configuration (hierarchy, `@import`, `.claude/rules/` with globs); Claude Code enforcement and CI/CD controls (settings permissions, hooks, turn and spend limits, system prompt flags, `REVIEW.md`; new in v1.2); custom commands and skills (scope, `context: fork`, `allowed-tools`, `argument-hint`); plan mode versus direct execution; iterative refinement; structured output via tool use (schema design, `tool_choice`, nullable fields); few-shot prompting; batch processing; context window optimization (including sliding windows and tool definition size); human review workflows; information provenance.
 
 ## Out of scope (the guide says these will not appear)
 

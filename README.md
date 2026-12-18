@@ -2,7 +2,7 @@
 
 A Claude skill that coaches you through any of Anthropic's five Claude certification exams: Associate Foundations (CCAO-F), Developer Foundations (CCDV-F), Developer Professional (CCDV-P), Architect Foundations (CCAR-F) and Architect Professional (CCAR-P).
 
-It asks a few intake questions, runs a baseline set, builds a dated study plan, drills you (typed or by voice), gives exam-style practice in Learn mode or timed Exam mode, turns misses into weak-spot cards, and walks you through hands-on labs. Architect Foundations has the most depth: 93 original practice questions, 9 labs, a glossary and contrast cards. The other exams are covered from their current official guides, including the three that changed on Dec 7, 2026.
+It asks a few intake questions, runs a baseline set, builds a dated study plan, drills you (typed or by voice), gives exam-style practice in Learn mode or timed Exam mode, turns misses into weak-spot cards, and walks you through hands-on labs. Architect Foundations has the most depth: 109 original practice questions, 9 labs, a glossary and contrast cards, all updated for exam guide v1.2 (December 2026), which made that exam single answer only and added Claude Code enforcement, CI controls and context topics. The other exams are covered from their current official guides, including the three that changed on Dec 7, 2026.
 
 ## Install
 
@@ -18,7 +18,7 @@ Use Opus 5.5 (or the strongest model your plan offers) at High effort: click the
 
 ## Ground rules
 
-- The official exam guide decides what is in scope. Exam facts were checked on Dec 9, 2026; always confirm against the current guide.
+- The official exam guide decides what is in scope. Exam facts were checked on Dec 17, 2026; always confirm against the current guide.
 - It never uses, asks for or repeats real exam questions. The practice items are original, written from Anthropic's public exam guides. Candidates agree not to share exam content, so please keep it that way.
 - Where an exam guide and today's product differ, it teaches the guide's answer for the exam and warns you about current behavior in the labs.
 
@@ -28,4 +28,4 @@ Made by Jason Holloway, CFO at Burkland Associates and [Claude Certified Archite
 
 Free to use and share. If you pass it on, please keep the credit.
 
-Independent study aid, not made or endorsed by Anthropic. Version 1.0, December 2026.
+Independent study aid, not made or endorsed by Anthropic. Version 1.1, December 2026.

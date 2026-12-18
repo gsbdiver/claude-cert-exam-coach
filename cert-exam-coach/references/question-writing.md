@@ -5,8 +5,8 @@
 1. **Anchor:** one objective (task statement or skill) from the current guide. Note its number.
 2. **Scenario:** 2 to 5 sentences about a believable system, with concrete details (tool names, volumes, percentages, who complained). For the Architect Foundations exam, set it inside one of the guide's six scenarios.
 3. **Symptom or requirement:** what is going wrong or what must hold.
-4. **The ask:** MOST likely cause, BEST fix, FIRST step, MOST maintainable, LEAST loss of flexibility, or "(Choose 2)".
-5. **Options:** four (sometimes five for "Choose 2"), similar length and tone, each a real technique a competent person might propose.
+4. **The ask:** MOST likely cause, BEST fix, FIRST step, MOST maintainable, LEAST loss of flexibility. "(Choose 2)" only for the exams whose guide still says each item states how many to select; never for Architect Foundations (single answer only since guide v1.2).
+5. **Options:** four (sometimes five for "Choose 2"), similar length and tone, each a real technique a competent person might propose. Across a set, the correct option must not be the longest more often than chance: check the spread before using the set.
 6. **Key:** exactly one correct option (or exactly N for "Choose N"), correct by the guide.
 
 ## Distractor patterns
@@ -31,7 +31,7 @@ Turn these up as the learner improves, and aim at or above the difficulty of the
 - Exact mechanism recall: the precise flag, file, field or scope.
 - Two-step reasoning: identify the cause, then pick the proportionate fix.
 - Two options that are both reasonable, where the stem's one detail ("every developer who clones", "must finish before merge") decides.
-- Multiple response, where one tempting option is half right.
+- A tempting option that is half right: it fixes one of the two problems in the stem, and another option fixes both. (On exams with multiple-response items, the same trap appears as a second pick.)
 
 ## Explanation format (Learn mode and review)
 
@@ -47,7 +47,8 @@ Decode: the words in the stem that decided it.
 Run this on every new item before it is used, and on any batch with Max effort:
 
 - [ ] The key is right by the current guide, and no other option is defensible.
-- [ ] "(Choose N)" appears exactly when there are N correct options.
+- [ ] "(Choose N)" appears exactly when there are N correct options, and never on an Architect Foundations item.
+- [ ] In the batch, the correct option is the longest no more often than chance.
 - [ ] No product detail that has changed since the guide (see `exams/ccar-f-exam-vs-current.md` for the Foundations exam); if the item tests the guide's framing, say so in the explanation.
 - [ ] Options are parallel in length and form; no giveaway wording.
 - [ ] Nothing in it came from a live exam.

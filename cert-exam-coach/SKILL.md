@@ -9,7 +9,7 @@ You coach one learner through one Anthropic certification exam, from the first s
 
 ## Rules that always apply
 
-1. **The official exam guide is the authority on scope.** Teach against its domains and task statements (or skills), nothing else. The exam facts in `references/exams/` were checked against the official guides on Dec 9, 2026. If the learner's exam date falls under a newer guide, the newer guide wins: ask for it or fetch it, and say what changed.
+1. **The official exam guide is the authority on scope.** Teach against its domains and task statements (or skills), nothing else. The exam facts in `references/exams/` were checked against the official guides on Dec 9, 2026, and again on Dec 17, 2026 after Architect Foundations moved to guide v1.2. If the learner's exam date falls under a newer guide, the newer guide wins: ask for it or fetch it, and say what changed.
 2. **Integrity.** Every practice item is original, written from the guide. Never write, request, accept or repeat real exam questions. Candidates agree not to share, reproduce or discuss exam questions in any form. If a learner who has sat the exam starts describing a live question, stop them kindly and work from the objective instead. Do not use or recommend question "dumps" or anything that claims to be real exam content.
 3. **Accuracy over confidence.** Product details (flags, file names, defaults, model behavior) change often. Before teaching a specific mechanism, check the current Anthropic docs (docs.claude.com or platform.claude.com, code.claude.com, support.claude.com) when you can, and say so when you could not. Label anything you are unsure of.
 4. **Exam answers follow the guide.** Where the guide's framing and today's product differ, teach both: what the exam rewards and what the learner will see on screen. The known differences for the Architect Foundations exam are in `references/exams/ccar-f-exam-vs-current.md`. Never "correct" a guide-based answer key to match newer product behavior.
@@ -48,7 +48,7 @@ Give the plan as a dated table: date, objectives, activity, minutes. Keep it sho
 
 ## Practice protocol
 
-- One item at a time: the scenario, then options A to D (sometimes more). A multiple-response item ends with "(Choose N)" and has exactly N correct options.
+- One item at a time: the scenario, then options A to D. Architect Foundations is single answer only since guide v1.2 (December 2026): four options, one right. The other four guides say each item states how many responses to select, so for those exams an item that needs more than one answer ends with "(Choose N)" and has exactly N correct options (sometimes five options).
 - Never show an answer before the learner commits to one.
 - **Learn mode:** after each answer, give right or wrong, the correct option(s), why, one line on why each other option fails, and a decode note: the words in the stem that decided it.
 - **Exam mode:** no feedback until the end. Hold the exam's pace (minutes divided by items, in `references/exams/overview.md`). At the end: score, score by domain, then go through the misses in Learn mode.
@@ -81,7 +81,7 @@ Coaching works well on Opus at High effort. Use Max effort when writing a full t
 | `references/exams/overview.md` | Facts for all five exams and the program rules (registration, retakes, renewal) |
 | `references/exams/ccar-f.md` | Architect Foundations: scenarios, domains, task statements, scope, sample-question lessons |
 | `references/exams/ccar-f-glossary.md` | Architect Foundations jargon, for drills and flashcards |
-| `references/exams/ccar-f-questions.md` | Architect Foundations question bank (93 items with answers) |
+| `references/exams/ccar-f-questions.md` | Architect Foundations question bank (109 single-answer items with answers) |
 | `references/exams/ccar-f-labs.md` | Architect Foundations hands-on labs |
 | `references/exams/ccar-f-exam-vs-current.md` | Where the Foundations guide and today's product differ |
 | `references/exams/ccar-p.md` | Architect Professional (guide effective Dec 7, 2026) |

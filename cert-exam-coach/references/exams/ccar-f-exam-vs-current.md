@@ -1,6 +1,6 @@
 # CCAR-F: where the guide and today's product differ
 
-The CCAR-F guide's content dates from July 2026. Claude Code, the Agent SDK and the models have moved since. **The exam is scored on the guide**, so answer exam items the guide's way. In labs, expect today's behavior. Checked against Anthropic's docs on Dec 9, 2026; re-check before teaching a lab, because these keep changing.
+Most of the CCAR-F guide's content dates from July 2026; v1.2 (December 2026) added the enforcement, CI control and context items. Claude Code, the Agent SDK and the models have moved since. **The exam is scored on the guide**, so answer exam items the guide's way. In labs, expect today's behavior. Checked against Anthropic's docs on Dec 9, 2026 (the v1.2 rows on Dec 16, 2026); re-check before teaching a lab, because these keep changing.
 
 | Topic | What the guide (and the exam) says | What the learner sees today |
 | :- | :- | :- |
@@ -16,5 +16,9 @@ The CCAR-F guide's content dates from July 2026. Claude Code, the Agent SDK and 
 | Batches and tool use | A batch request cannot do multi-turn tool calling | Still true for your own (client) tools. Server tools (web search, web fetch, code execution, MCP connector) run their loop inside one batch request. Results are available for 29 days; most batches finish within an hour, and a batch expires if not done in 24 hours. |
 | PostToolUse normalization | Hooks normalize tool results before the model sees them | Supported in the Agent SDK: a PostToolUse hook can return `updatedToolOutput` to replace the output, or `additionalContext` to add to it. |
 | Permission modes | Plan mode versus direct execution | The Claude Code mode cycle (Shift+Tab) shows Auto, Manual, Accept edits and Plan. Auto is now the default in recent versions. |
+| Hooks in Claude Code (v1.2) | Hooks are enforced configuration; the guide names PostToolUse | Claude Code's event before a tool call is `PreToolUse` (it can block the call: exit code 2, or a deny decision); `PostToolUse` runs after a call succeeds and cannot undo it. Hooks are registered under `hooks` in a settings file. |
+| Permission rules (v1.2) | Settings permission rules are enforced configuration | Rules are `allow`, `ask` and `deny` entries such as `Read(./.env)` or `Bash(git push *)`, checked deny, then ask, then allow; a deny from any settings file cannot be undone by an allow from another. The guide does not go into precedence. |
+| Run limits (v1.2) | `--max-turns` and `--max-budget-usd` cap turns and spend | Both work in print mode (`-p`) only. There is no turn limit by default. The budget is an estimate, so leave headroom. |
+| `REVIEW.md` (v1.2) | Repository instructions used only for code review | Lives at the repository root and is read from the base or default branch, not from the pull request's own changes. CLAUDE.md is read for every task, reviews included. |
 
 When a learner hits one of these in a lab, explain both sides in one or two sentences and move on. Do not change answer keys to match the product.
